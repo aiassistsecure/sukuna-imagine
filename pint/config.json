@@ -1,0 +1,50 @@
+{
+  "model_id": "pint",
+  "version": "0.1.0-dev",
+  "status": "proposed",
+  "seed": 20261221,
+  "device": "cuda",
+  "target_gpu": "NVIDIA Tesla V100",
+  "reference_dtype": "float32",
+  "optional_dtype": "float16",
+  "require_bf16": false,
+  "require_tf32": false,
+  "require_flashattention2": false,
+  "budget": {
+    "target_parameters": 500000,
+    "max_total_parameters": 1000000,
+    "max_episodes": 5000,
+    "pilot_episodes": 1000,
+    "max_memory_records": 5000
+  },
+  "architecture": {
+    "kind": "experimental_gru_outcome_ranker",
+    "vocab_max": 272,
+    "embedding_dim": 64,
+    "hidden_dim": 128,
+    "horizon_dim": 16,
+    "outcome_dim": 64,
+    "context_bytes": 256,
+    "max_outcome_bytes": 256,
+    "top_k": 5
+  },
+  "training": {
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "max_epochs": 20,
+    "optimizer": "AdamW",
+    "allow_pretrained_weights": false
+  },
+  "split": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15,
+    "unit": "source_group",
+    "freeze_eval_memory": true
+  },
+  "horizons": [
+    "sentence",
+    "paragraph",
+    "machine_state"
+  ]
+}
