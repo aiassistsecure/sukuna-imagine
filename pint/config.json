@@ -15,7 +15,8 @@
     "max_total_parameters": 1000000,
     "max_episodes": 5000,
     "pilot_episodes": 1000,
-    "max_memory_records": 5000
+    "max_memory_records": 5000,
+    "max_internal_memory_slots": 512
   },
   "architecture": {
     "kind": "experimental_gru_outcome_ranker",
@@ -26,7 +27,22 @@
     "outcome_dim": 64,
     "context_bytes": 256,
     "max_outcome_bytes": 256,
-    "top_k": 5
+    "top_k": 5,
+    "associative_memory": {
+      "prototype_count": 64,
+      "key_dim": 64,
+      "value_dim": 64,
+      "trainable": true
+    },
+    "episodic_memory": {
+      "slots": 512,
+      "key_dim": 64,
+      "value_dim": 64,
+      "payload_tokens": 256,
+      "persistent": true,
+      "trainable": false,
+      "external_store_role": "provenance_and_baseline_only"
+    }
   },
   "training": {
     "batch_size": 32,
@@ -46,5 +62,31 @@
     "sentence",
     "paragraph",
     "machine_state"
-  ]
+  ],
+  "observation_source": {
+    "teacher_required": false,
+    "allowed": [
+      "human",
+      "machine_simulator",
+      "llm_observation_stream"
+    ]
+  },
+  "memory_gc": {
+    "enabled": false,
+    "policy_version": "confirmed-utility-lru-v1",
+    "switch": "operator",
+    "trigger": "explicit_or_capacity_pressure",
+    "priority": [
+      "confirmed_correct_use_count_asc",
+      "last_confirmed_use_sequence_asc",
+      "creation_sequence_asc",
+      "slot_id_asc"
+    ],
+    "protect_pinned": true,
+    "minimal_reclamation": true,
+    "overflow_when_disabled": "MEMORY_FULL",
+    "mutates_weights": false,
+    "freeze_in_eval": true,
+    "append_only_receipts": true
+  }
 }
