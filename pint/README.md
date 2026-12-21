@@ -6,7 +6,7 @@ Small outcome-oriented prediction experiment on the Architect's V100. This is a 
 - [Parent source review](IMAGINE-REVIEW.md)
 - [Proposed pilot configuration](config.json)
 
-Start with D1 in the spec: immutable observation/outcome boundaries, exact/suffix recall baseline, admission and leakage fixtures. Then implement D2 from scratch (tiny tensors) and run a V100 FP32 smoke test. Do not call `scripts/train_imagine.sh` for PINT; it trains a different architecture. Handle GPU availability explicitly, no silent fallback during GPU measurements.
+Start with D1 in the spec: immutable observation/outcome boundaries, exact/suffix recall baseline, admission and leakage fixtures. Then implement D2 from scratch (tiny tensors, trainable associative matrices, persistent episodic memory and operator-switchable deterministic garbage collection) and run a V100 FP32 smoke test. GC defaults OFF; ON reclaims eligible internal slots deterministically on explicit collection or capacity pressure. Config and proposed CLI switch are a specification, not yet implemented. No teacher is required: only observed outcomes. Do not call `scripts/train_imagine.sh` for PINT; it trains a different architecture. Handle GPU availability explicitly, no silent fallback during GPU measurements.
 
 Preflight on the training host before selecting a compatible torch build:
 
